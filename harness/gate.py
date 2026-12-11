@@ -214,6 +214,23 @@ class Gate:
         """
         return self.run_checks(self.gate_checks)
 
+    def verify_completion(self, unchecked_criteria: list[str] | None = None) -> tuple[bool, list[str]]:
+        """Verify final repository state before reporting work as complete."""
+        reasons: list[str] = []
+        gate_results = self.run_gate()
+        if gate_results.get("fail"):
+            reasons.append(f"Gate checks failed: {', '.join(gate_results['fail'])}")
+
+        status = run_git(["status", "--porcelain"], repo=self.repo_root, check=False).rstrip("\r\n")
+        if status:
+            dirty_paths = [line[3:].strip() for line in status.splitlines() if line.strip()]
+            reasons.append(f"Uncommitted or untracked changes remain: {', '.join(dirty_paths)}")
+
+        if unchecked_criteria:
+            reasons.append(f"Outstanding completion criteria: {', '.join(unchecked_criteria)}")
+
+        return (len(reasons) == 0), reasons
+
     def prepare_commit_msg(self, argv: list[str]) -> int:
         """Logic for the git prepare-commit-msg hook applicable to agents in the loop.
 
