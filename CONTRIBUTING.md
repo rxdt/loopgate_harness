@@ -30,6 +30,12 @@ git config core.hooksPath .githooks  # enable the repo's git hooks
 
 `harness install` is the installation behavior downstream template users experience: it installs dependencies, deletes template-only files (including this CONTRIBUTING.md and `harness/tests/`), and enables the git hooks. Do **not** run it in this repo — use the setup above instead.
 
+## Local Gate Workflow
+
+- Run `harness preflight` often while working.
+- Run `harness gate` before opening a pull request. It helps the GitHub workflow pass.
+- Maintain 100% test coverage on new or modified code.
+
 ## Project Layout
 
 Humans edit
