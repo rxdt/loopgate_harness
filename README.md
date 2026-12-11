@@ -19,8 +19,9 @@
 [![gate](https://github.com/rxdt/loopgate_harness/actions/workflows/ci.yml/badge.svg)](https://github.com/rxdt/loopgate_harness/actions/workflows/ci.yml)
 [![mutation](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frxdt%2Floopgate_harness%2Fmain%2Fmutation-score.json)](https://github.com/rxdt/loopgate_harness/actions/workflows/mutation.yml)
 
-[Agents edit but your standards decide what lands - for CLI or interactive agents](https://github.com/user-attachments/assets/971f64eb-a372-412f-9532-720b0b2e79d1)
+This repo is community-run. The gates (harness gate + CodeQL) should be the boss. If your PR passes all checks, maintainers can merge it. **Be cool, don't break main, and make awesome stuff.**
 
+[Agents edit but your standards decide what lands - for CLI or interactive agents](https://github.com/user-attachments/assets/971f64eb-a372-412f-9532-720b0b2e79d1)
 </div>
 
 ---
