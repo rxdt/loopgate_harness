@@ -163,6 +163,9 @@ pylint = ["pylint", "preferences"]
 complexity = ["complexipy", "preferences"]
 
 [tool.harness.gate]
+rust_fmt = ["cargo", "fmt", "--all", "--", "--check"]
+rust_clippy = ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+rust_test = ["cargo", "test", "--workspace"]
 audit = ["pip-audit"]
 security = [
     "semgrep", "scan",
