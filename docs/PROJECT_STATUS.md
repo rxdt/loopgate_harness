@@ -4,35 +4,31 @@
 
 ## Current Focus
 
-- Active spec + milestone: <e.g. docs/specs/base.md → Milestone 2>
+- Active spec: `docs/specs/timed-helper.md`
 
 ## Current State
 
-- <current repo state>
-- <current state of each feature described in plan.md>
-- <current state of functionalities described in plan.md>
-- <current remaining gap of repo and what is described in plan.md>
+- `src.timing.timed` reports labeled elapsed time after a managed block exits.
+- Tests cover normal completion and exception propagation.
 
 ## Checks
 
-- `harness preflight` <status>
-- `harness gate` <status>
-- <another-check-to-use>
-- <another-check-to-use>
+- Focused tests: 2 passed
+- Ruff lint and format: passed
+- `harness preflight`: passed
+- `harness gate`: blocked by six existing dependency advisories and missing local Vale
+- Full Windows suite: 258 passed, 19 environment-specific failures
 
 ## Next
 
-1. <next concrete action>
-2. <next concrete action>
-3. <next concrete action>
+1. Open a draft pull request for issue #5.
+2. Confirm the focused change on Linux CI.
 
 ## Changelog
 
-- <what a previous iteration tried, and enduring changes or failures (with the error/check) example>
--  <what THIS iteration tried, and whether it worked or failures (with the error/check) example>
+- Added the opt-in timing helper and deterministic behavioral tests.
 
 ## Blockers
 
-- <known blocker, or None known>
-- <known blocker, or None known>
-- <known blocker, or None known>
+- The current dependency resolution fails `pip-audit` before this change.
+- Vale is not installed in the local Windows environment.
