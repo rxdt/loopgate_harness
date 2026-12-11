@@ -53,6 +53,17 @@ class Gate:
         self.forbidden_dirs: tuple[str, ...] = tuple(self.forbidden.get("DIRS", []))
         self.forbidden_patterns: tuple[str, ...] = tuple(self.forbidden.get("PATTERNS", []))
 
+    def _should_run_check(self, name: str) -> bool:
+        """Select checks by prefix based on configured `[tool.harness.settings].languages`."""
+        languages = self.settings.get("languages", ["py"])
+        if name.startswith("py_"):
+            return "py" in languages
+        if name.startswith("rust_"):
+            return "rust" in languages
+        if name.startswith("harness_"):
+            return True
+        return "py" in languages
+
     def run_checks(self, checks: dict[str, list[str]]) -> dict[str, list[str]]:
         """Run each named command, streaming its output live under a phase header.
         Reports what each command did and leaves the verdict to the caller.
@@ -69,10 +80,15 @@ class Gate:
             clean_env.update({"FORCE_COLOR": "1", "CLICOLOR_FORCE": "1", "SEMGREP_FORCE_COLOR": "1"})
         results: dict[str, list[str]] = {"pass": [], "fail": [], "warn": []}
         for name, command in checks.items():
+            if not self._should_run_check(name):
+                continue
             colorize(name, " ".join(command))
             sys.stdout.flush()
-            with subprocess.Popen(command, cwd=self.repo_root, env=clean_env) as process:
-                exit_code = process.wait()
+            try:
+                with subprocess.Popen(command, cwd=self.repo_root, env=clean_env) as process:
+                    exit_code = process.wait()
+            except FileNotFoundError:
+                exit_code = 1
             if exit_code == 0:
                 results["pass"].append(name)
             elif "format" in name:
@@ -82,8 +98,9 @@ class Gate:
         key = self.settings["behavior"] if os.environ.get("RALPH_LOOP") else "warn"
         colorize("AGENT CHECKs", "running non-human agent checks")
         self._run_non_human_checks(results, key)
-        mutmut_key = "pass" if analyze_mutmut_report_passed() >= MINIMUM_MUTATION_SCORE else key
-        results[mutmut_key].append("mutmut")
+        if "py" in self.settings.get("languages", ["py"]):
+            mutmut_key = "pass" if analyze_mutmut_report_passed() >= MINIMUM_MUTATION_SCORE else key
+            results[mutmut_key].append("mutmut")
         return results
 
     def _run_non_human_checks(self, results: dict[str, list[str]], key: str):
